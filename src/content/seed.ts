@@ -1,0 +1,271 @@
+import type { Artist, Page, Settings } from "./types";
+
+// Contenido de ejemplo de una marca FICTICIA. Se usa mientras no haya un proyecto de
+// Sanity conectado, y es lo que importa `npm run seed` (ver README).
+
+export const settings: Settings = {
+  title: "Umbral",
+  tagline: "Three nights of light and sound inside a former sugar mill.",
+  dates: "May 14–16, 2027",
+  location: "San Miguel de Tucumán, Argentina",
+  nav: [
+    { label: "Lineup", href: "/lineup" },
+    { label: "Programme", href: "/programme" },
+    { label: "Info", href: "/info" },
+  ],
+  tickets: { label: "Tickets", href: "/info#tickets" },
+  days: [
+    { day: 1, label: "Night one", date: "Fri 14 May" },
+    { day: 2, label: "Night two", date: "Sat 15 May" },
+    { day: 3, label: "Night three", date: "Sun 16 May" },
+  ],
+};
+
+const a = (artist: Omit<Artist, "_id">): Artist => ({ _id: `artist.${artist.slug}`, ...artist });
+
+export const artists: Artist[] = [
+  a({
+    name: "Ceniza",
+    slug: "ceniza",
+    discipline: "music",
+    origin: "Córdoba, AR",
+    color: "#ff6a1a",
+    day: 1,
+    stage: "Boiler Hall",
+    start: "23:30",
+    end: "01:00",
+    featured: true,
+    bio: [
+      "Ceniza builds slow, heavy electronic sets out of field recordings from abandoned factories, played back through a wall of salvaged speakers.",
+      "For Umbral the project premieres a new piece recorded inside the mill itself during the restoration works.",
+    ],
+  }),
+  a({
+    name: "Halo Norte",
+    slug: "halo-norte",
+    discipline: "light",
+    origin: "Salta, AR",
+    color: "#ffd166",
+    day: 1,
+    stage: "Chimney Yard",
+    start: "21:00",
+    end: "23:00",
+    featured: true,
+    bio: [
+      "A collective of lighting designers who treat architecture as a score. Their work turns facades into slow-moving instruments.",
+      "Their Umbral commission maps the 40-metre chimney with a single moving line of light that follows the music playing below.",
+    ],
+  }),
+  a({
+    name: "Órbita Sur",
+    slug: "orbita-sur",
+    discipline: "music",
+    origin: "Buenos Aires, AR",
+    color: "#7aa2ff",
+    day: 2,
+    stage: "Boiler Hall",
+    start: "00:30",
+    end: "02:00",
+    featured: true,
+    bio: [
+      "Modular synthesis, live drums and a lot of patience. Órbita Sur sets never repeat: each one is built from patches made that afternoon.",
+    ],
+  }),
+  a({
+    name: "Vidrio",
+    slug: "vidrio",
+    discipline: "installation",
+    origin: "Montevideo, UY",
+    color: "#5ee6c4",
+    day: 2,
+    stage: "Cane Warehouse",
+    start: "20:00",
+    end: "03:00",
+    featured: true,
+    bio: [
+      "Vidrio works with glass, water and projected light. Visitors walk through the piece rather than look at it.",
+      "Open all night on night two; the installation changes as the room fills up.",
+    ],
+  }),
+  a({
+    name: "Kova",
+    slug: "kova",
+    discipline: "music",
+    origin: "Santiago, CL",
+    color: "#ff4f8b",
+    day: 3,
+    stage: "Boiler Hall",
+    start: "00:00",
+    end: "01:30",
+    featured: true,
+    bio: ["Club music with a choir's patience. Kova closes the festival with a set built around a twelve-voice ensemble from Tucumán."],
+  }),
+  a({
+    name: "Atlas Hum",
+    slug: "atlas-hum",
+    discipline: "performance",
+    origin: "Rosario, AR",
+    color: "#b28dff",
+    day: 3,
+    stage: "Chimney Yard",
+    start: "21:30",
+    end: "22:30",
+    featured: true,
+    bio: ["A dance company working with motion sensors: every movement of the dancers bends the sound and light around them."],
+  }),
+  a({
+    name: "Nimbo",
+    slug: "nimbo",
+    discipline: "music",
+    origin: "Tucumán, AR",
+    color: "#9be15d",
+    day: 1,
+    stage: "Cane Warehouse",
+    start: "21:30",
+    end: "23:00",
+    bio: ["Ambient guitar and tape loops from Tucumán, opening the first night."],
+  }),
+  a({
+    name: "Pulso Lento",
+    slug: "pulso-lento",
+    discipline: "music",
+    origin: "Mendoza, AR",
+    color: "#ff8f5e",
+    day: 2,
+    stage: "Cane Warehouse",
+    start: "22:00",
+    end: "23:30",
+    bio: ["Downtempo duo: one modular rig, one cello, no laptop."],
+  }),
+  a({
+    name: "Fractal Río",
+    slug: "fractal-rio",
+    discipline: "light",
+    origin: "Asunción, PY",
+    color: "#56c8ff",
+    day: 3,
+    stage: "Cane Warehouse",
+    start: "20:30",
+    end: "02:00",
+    bio: ["Generative projections on water, driven by the sound of the river that once powered the mill."],
+  }),
+];
+
+export const pages: Page[] = [
+  {
+    _id: "page.home",
+    title: "Umbral",
+    slug: "home",
+    description: "Umbral is a three-night festival of light and sound inside a former sugar mill in Tucumán, Argentina.",
+    sections: [
+      {
+        _type: "hero",
+        _key: "hero",
+        eyebrow: "May 14–16, 2027 · Tucumán",
+        title: "Cross the threshold",
+        subtitle: "Three nights of light and sound inside a former sugar mill.",
+        cta: { label: "See the lineup", href: "/lineup" },
+      },
+      {
+        _type: "statement",
+        _key: "statement",
+        text: "For a hundred years the mill turned cane into sugar. For three nights it turns sound into light, and light back into sound.",
+      },
+      { _type: "lineup", _key: "lineup", title: "Featured artists", featuredOnly: true },
+      {
+        _type: "marquee",
+        _key: "marquee",
+        items: ["Live music", "Light works", "Installations", "Performance", "3 nights", "3 stages"],
+      },
+      {
+        _type: "venue",
+        _key: "venue",
+        title: "The mill",
+        text: "A brick sugar mill on the edge of the city, closed since 1998 and restored for cultural use. Three of its spaces become stages: the Boiler Hall, the Cane Warehouse and the open Chimney Yard.",
+        facts: [
+          { label: "Stages", value: "3" },
+          { label: "Nights", value: "3" },
+          { label: "Doors", value: "20:00" },
+        ],
+      },
+      {
+        _type: "cta",
+        _key: "cta",
+        title: "Tickets on sale soon",
+        text: "Join the list to hear first when passes go on sale.",
+        link: { label: "Ticket info", href: "/info#tickets" },
+      },
+    ],
+  },
+  {
+    _id: "page.lineup",
+    title: "Lineup",
+    slug: "lineup",
+    description: "Every artist playing, lighting or performing at Umbral 2027.",
+    sections: [
+      { _type: "lineup", _key: "lineup", title: "Lineup", intro: "Nine artists, three stages, three nights." },
+      {
+        _type: "cta",
+        _key: "cta",
+        title: "Plan your nights",
+        text: "See who plays when, stage by stage.",
+        link: { label: "Programme", href: "/programme" },
+      },
+    ],
+  },
+  {
+    _id: "page.programme",
+    title: "Programme",
+    slug: "programme",
+    description: "Night-by-night schedule for Umbral 2027.",
+    sections: [
+      { _type: "programme", _key: "programme", title: "Programme", intro: "Times are local (GMT-3). Doors open at 20:00 every night." },
+    ],
+  },
+  {
+    _id: "page.info",
+    title: "Info",
+    slug: "info",
+    description: "Tickets, getting there and frequently asked questions about Umbral.",
+    sections: [
+      {
+        _type: "venue",
+        _key: "getting-there",
+        title: "Getting there",
+        text: "The mill is a 15-minute drive from the city centre. Shuttles leave Plaza Independencia every 20 minutes from 19:30 until closing.",
+        facts: [
+          { label: "Shuttle", value: "Every 20 min" },
+          { label: "Last return", value: "04:00" },
+          { label: "Bikes", value: "Free parking" },
+        ],
+      },
+      {
+        _type: "faq",
+        _key: "faq",
+        title: "Questions",
+        items: [
+          {
+            question: "Is Umbral a real festival?",
+            answer: "No. Umbral is a fictional brand created as a design and development showcase. There are no tickets for sale.",
+          },
+          { question: "Is it all ages?", answer: "Night one and the installations are all ages until 23:00. After that, entry is 18+." },
+          {
+            question: "Is the venue accessible?",
+            answer: "All three stages are step-free, with quiet rooms next to the Boiler Hall and Cane Warehouse.",
+          },
+          {
+            question: "Can I come and go?",
+            answer: "Yes. Your wristband lets you leave and re-enter as many times as you like each night.",
+          },
+        ],
+      },
+      {
+        _type: "cta",
+        _key: "tickets",
+        title: "Tickets",
+        text: "Umbral is a concept project, so nothing is on sale. On a real launch this block would hold the ticket links.",
+        link: { label: "Back to the lineup", href: "/lineup" },
+      },
+    ],
+  },
+];

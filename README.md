@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Umbral
 
-## Getting Started
+Brand site for **Umbral**, a fictional three-night festival of light and sound inside a former sugar mill in Tucumán, Argentina. The brand, artists and dates are invented. The project is a design and development showcase, and nothing on it is for sale.
 
-First, run the development server:
+**Live:** https://umbral-lujan-moyano.vercel.app · **Agents:** [/llms.txt](https://umbral-lujan-moyano.vercel.app/llms.txt)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What it shows
+
+- **Pages built from a CMS.** Editors put each page together in Sanity from 8 block types: hero, statement, marquee, lineup, programme, venue, FAQ and CTA. A new page needs no new code.
+- **Content that is cached, and refreshed on publish.** Every query runs inside `"use cache"` with `cacheLife("max")` and a tag per document type and slug. A signed Sanity webhook calls `revalidateTag`, so a published change shows up within seconds and the pages stay static.
+- **Instant navigation.** Route params are read inside `<Suspense>`, so Partial Prefetching can share one prefetched shell for every artist and every page.
+- **Draft preview.** `/api/draft` turns on Next.js draft mode after it checks the secret and the path. Draft mode skips the cache and reads Sanity's `drafts` perspective. A banner lets the editor leave preview.
+- **A version for agents.** Every page also exists as Markdown. You can add `.md` to its path or send `Accept: text/markdown`, and `src/proxy.ts` rewrites the request. `/llms.txt` lists every page and artist, and each HTML page links to its Markdown version with `<link rel="alternate">`.
+- **Motion with a purpose:**
+  - The hero title is split into lines with SplitText.
+  - Scrolling pins the hero, and the arch grows until you go through it.
+  - The light follows the cursor through Motion springs.
+  - The statement text lights up word by word as you scroll.
+  - The marquee speeds up and skews with scroll speed.
+  - An artist's artwork morphs from the lineup into the artist's page with React `<ViewTransition>`.
+  - With `prefers-reduced-motion`, every animation turns off and the content stays.
+- **Artwork from code.** Each artist's cover is an SVG made from their slug: arches plus a motif for their discipline. The same artist always gets the same cover, and the site uses no image files.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, Partial Prefetching) · React 19 · TypeScript · Tailwind CSS 4 · Sanity 7 + next-sanity · GSAP 3 (ScrollTrigger, SplitText) · Motion · Vitest
+
+## Structure
+
+```
+src/
+  app/
+    (site)/              Pages: home, [slug] built from the CMS, artists/[slug]
+    api/revalidate/      Sanity webhook → revalidateTag
+    api/draft/           Turns draft mode on and off
+    md/[[...path]]/      Markdown version of each page
+    llms.txt/            Index for agents
+    studio/[[...tool]]/  Sanity Studio, embedded
+  components/sections/   One component per CMS block
+  content/               Types, seed content and cached fetchers
+  sanity/                Schemas, GROQ queries, env
+  lib/                   Markdown, time helpers, seeded random, hooks
+  proxy.ts               Rewrites .md and Accept: text/markdown requests
+scripts/seed.ts          Imports the seed content into Sanity
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site works without Sanity: until a project is connected, it uses the content in `src/content/seed.ts`.
 
-## Learn More
+```bash
+npm test        # unit tests (Vitest)
+npm run build   # production build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Connect Sanity
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a project at [sanity.io/manage](https://www.sanity.io/manage). Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SANITY_PROJECT_ID`.
+2. Log in and import the example content:
+   ```bash
+   npx sanity login
+   npm run seed
+   ```
+3. Under **API → CORS origins**, add your site's URL. The Studio is then at `/studio`.
+4. Under **API → Webhooks**, create a webhook:
+   - URL: `https://<your-site>/api/revalidate`
+   - Trigger on: create, update and delete
+   - Filter: `_type in ["page", "artist", "settings"]`
+   - Projection: `{_type, "slug": slug.current}`
+   - Secret: the value of `SANITY_REVALIDATE_SECRET`
+5. For draft preview:
+   - Create a Viewer token and set it as `SANITY_API_READ_TOKEN`.
+   - Set `SANITY_PREVIEW_SECRET`.
+   - Open `/api/draft?secret=<secret>&slug=/lineup`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All environment variables are described in [`.env.example`](.env.example).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design and development by [Lujan Moyano](https://portfolio-lujan-moyano.vercel.app/en).
