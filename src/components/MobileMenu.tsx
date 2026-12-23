@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { LinkItem } from "@/content/types";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 
 export function MobileMenu({ links }: { links: LinkItem[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const reduced = usePrefersReducedMotion();
 
   // Cerrar al navegar y con Escape.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -36,16 +38,16 @@ export function MobileMenu({ links }: { links: LinkItem[] }) {
           <motion.nav
             id="mobile-menu"
             aria-label="Main"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            initial={reduced ? false : { clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduced ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 flex flex-col justify-end gap-2 bg-fg px-5 pb-12 text-bg"
           >
             {links.map((l, i) => (
               <motion.div
                 key={l.href}
-                initial={{ y: 40, opacity: 0 }}
+                initial={reduced ? false : { y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.15 + i * 0.06 }}
               >

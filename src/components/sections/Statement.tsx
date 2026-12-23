@@ -28,7 +28,8 @@ export function Statement({ text }: Extract<Section, { _type: "statement" }>) {
         },
       );
     },
-    { scope: root, dependencies: [reduced] },
+    // En la hidratación `reduced` arranca en false: sin revertOnUpdate, lo ya creado quedaría activo.
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (

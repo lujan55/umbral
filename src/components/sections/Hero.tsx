@@ -49,7 +49,8 @@ export function Hero({ eyebrow, title, subtitle, cta }: Props) {
 
       return () => split.revert();
     },
-    { scope: root, dependencies: [reduced] },
+    // En la hidratación `reduced` arranca en false: sin revertOnUpdate, lo ya creado quedaría activo.
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (
